@@ -76,8 +76,7 @@ function LoginForm({ onClose, onSwitch }) {
     }
   }
 
-  return 
-  (
+  return (
     <>
       <Alert message={error} />
       <form onSubmit={handleSubmit}>
@@ -116,8 +115,7 @@ export default function LoginModal({ open, onClose, onSwitch })
 
 {
   
-  return 
-  (
+  return (
     <Modal open={open} onClose={onClose} title="Welcome back" subtitle="Sign in to your Hope, Inc. ERP account">
       <LoginForm onClose={onClose} onSwitch={onSwitch} />
     </Modal>
