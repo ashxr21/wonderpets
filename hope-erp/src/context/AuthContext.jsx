@@ -3,7 +3,6 @@ import { supabase } from '../lib/supabase'
 
 const AuthContext = createContext(null)
 export const useAuth = () => useContext(AuthContext)
-
 const profileToUser = (profile) => ({
   id: profile.id,
   email: profile.email,
@@ -27,7 +26,6 @@ export function AuthProvider({ children }) {
   const [authReady, setAuthReady] = useState(false)
   const [authError, setAuthError] = useState('')
   const [passwordRecovery, setPasswordRecovery] = useState(false)
-
   const applySession = useCallback(async (session) => {
     if (!session) {
       setCurrentUser(null)
@@ -35,7 +33,6 @@ export function AuthProvider({ children }) {
       setAuthReady(true)
       return
     }
-
     try {
       const user = await fetchProfile(session.user.id)
       if (user.status !== 'active') {
@@ -106,7 +103,6 @@ export function AuthProvider({ children }) {
     if (!email || !password) return { ok: false, error: 'Please fill in all fields.' }
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) return { ok: false, error: error.message }
-
     try {
       const user = await fetchProfile(data.user.id)
       if (user.status !== 'active') {
