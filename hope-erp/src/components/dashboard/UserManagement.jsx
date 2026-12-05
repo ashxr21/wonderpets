@@ -41,7 +41,6 @@ const ROLE_STYLE = {
     }))
     const [error, setError] = useState('')
     const set = (k) => (e) => setV((x) => ({ ...x, [k]: e.target.value }))
-
     const submit = (e) => {
         e.preventDefault()
         const values = { ...v, firstName: v.firstName.trim(), lastName: v.lastName.trim(), email: v.email.trim() }
@@ -90,7 +89,6 @@ const ROLE_STYLE = {
 
     function RightsForm({ user, onSave, onCancel }) {
     const [perms, setPerms] = useState(() => ({ ...emptyPerms(), ...user.perms }))
-
     const toggle = (k) => setPerms((p) => ({ ...p, [k]: !p[k] }))
     const setGroup = (g, on) =>
         setPerms((p) => {
@@ -141,13 +139,11 @@ const ROLE_STYLE = {
     const [editing, setEditing] = useState(null) // { mode, user? }
     const [rightsFor, setRightsFor] = useState(null)
     const [error, setError] = useState('')
-
     const me = currentUser.email.toLowerCase()
     const isSelf = (u) => u.email.toLowerCase() === me
     // Superadmins manage everyone; admins can only manage regular users.
     const manageable = (u) => !isSelf(u) && (currentUser.role === 'superadmin' || u.role === 'user')
     const roles = currentUser.role === 'superadmin' ? ['user', 'admin', 'superadmin'] : ['user']
-
     const patch = async (email, changes) => {
         const user = users.find((item) => item.email.toLowerCase() === email.toLowerCase())
         if (!user) return { ok: false, error: 'User profile was not found.' }
