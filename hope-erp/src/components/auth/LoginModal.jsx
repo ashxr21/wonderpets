@@ -111,8 +111,12 @@ function LoginForm({ onClose, onSwitch }) {
   )
 }
 
-export default function LoginModal({ open, onClose, onSwitch }) {
-  return (
+export default function LoginModal({ open, onClose, onSwitch }) 
+
+{
+  
+  return 
+  (
     <Modal open={open} onClose={onClose} title="Welcome back" subtitle="Sign in to your Hope, Inc. ERP account">
       <LoginForm onClose={onClose} onSwitch={onSwitch} />
     </Modal>
