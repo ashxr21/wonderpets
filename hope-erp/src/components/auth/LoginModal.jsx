@@ -33,17 +33,13 @@ function LoginForm({ onClose, onSwitch }) {
     catch (submitError) 
 
     {
-
       setError(submitError.message)
-
     } 
 
     finally 
 
     {
-
       setBusy(false)
-      
     }
   }
 
@@ -54,15 +50,11 @@ function LoginForm({ onClose, onSwitch }) {
     try 
 
     {
-
       const res = await loginWithGoogle()
       if (!res.ok) setError(res.error)
-
     } 
-    
     catch (loginError) {
       setError(loginError.message)
-
     }
   }
 

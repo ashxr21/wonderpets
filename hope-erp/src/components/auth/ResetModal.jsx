@@ -8,9 +8,7 @@ import { inputCls } from '../ui/styles'
 function ResetForm({ onSwitch }) 
   {
   const [email, setEmail] = useState('')
-
   const [success, setSuccess] = useState('')
-
   const handleSubmit = (e) => {
     e.preventDefault()
     setSuccess(`If an account exists for ${email.trim()}, a reset link has been sent.`)
