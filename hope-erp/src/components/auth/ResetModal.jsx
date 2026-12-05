@@ -14,6 +14,9 @@ function ResetForm({ onSwitch })
     setSuccess(`If an account exists for ${email.trim()}, a reset link has been sent.`)
   }
 
+
+
+  
   return (
     <>
       <Alert type="success" message={success} />
@@ -31,6 +34,9 @@ function ResetForm({ onSwitch })
     </>
   )
 }
+
+
+
 
 export default function ResetModal({ open, onClose, onSwitch }) 
   {
