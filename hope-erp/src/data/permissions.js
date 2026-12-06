@@ -19,9 +19,13 @@ export const ALL_PERMS = {
   'products.priceAdd': 'Add Price',
   
   'products.priceEdit': 'Edit Price',
+
   'products.priceDelete': 'Delete Price',
+  
   'hr.view': 'View Human Resources',
+  
   'hr.jobAdd': 'Add Job',
+  
   'hr.jobEdit': 'Edit Job',
   'hr.jobDelete': 'Delete Job',
   'hr.deptAdd': 'Add Department',
