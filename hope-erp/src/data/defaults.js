@@ -17,17 +17,21 @@ export const KEYS = {
   sales: 'hope_erp_sales_v1',
   
   salesDetail: 'hope_erp_salesdetail_v1',
+  
   payments: 'hope_erp_payments_v1',
+
 }
 
 const rec = (o) => ({ ...o, isDeleted: false, stamp: 'CREATED system 2026-10-01' })
 
 export const DEFAULT_CUSTOMERS = [
+  
   { custNo: 'C-001', custName: 'Acme Corporation', address: '123 Main St, Metro City', payterms: 'Net 30' },
   
   { custNo: 'C-002', custName: 'Globex Industries', address: '456 Oak Ave, Harbor Town', payterms: 'Net 45' },
   
   { custNo: 'C-003', custName: 'Initech Solutions', address: '789 Pine Rd, Lakeside', payterms: 'COD' },
+  
 ].map(rec)
 
 export const DEFAULT_PRODUCTS = [
@@ -37,6 +41,7 @@ export const DEFAULT_PRODUCTS = [
   { prodCode: 'P-002', description: 'Precision Gear Set', unit: 'box' },
  
   { prodCode: 'P-003', description: 'Heavy-Duty Bearing', unit: 'pcs' },
+
 ].map(rec)
 
 export const DEFAULT_PRICES = [
@@ -48,6 +53,7 @@ export const DEFAULT_PRICES = [
   { prodCode: 'P-002', effDate: '2026-01-01', unitPrice: 40 },
 
   { prodCode: 'P-003', effDate: '2026-01-01', unitPrice: 120 },
+
 
 ].map(rec)
 
