@@ -43,6 +43,7 @@ Environment           Chrome, localhost:5173, main
 
 Description: established team profiles work across all pages (Role-Based Access Control behaves correctly for them). When a brand-new account is registered, the Sales tab stays hidden or fails to load data.
 
+
 Steps to reproduce:
 1. Register a new account.
 2. Sign in with it.
