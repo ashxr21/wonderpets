@@ -1,8 +1,8 @@
 export function makeStamp(action, user){
 
-
     const who = user?.f$irtName ?
 
+    user.firstName.toLowerCase() : 'user'    
     user.firstName.toLowerCase() : 'user'
     
 
