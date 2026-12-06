@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react'
 // Replaces getX()/saveX() helpers. If localStorage is unavailable,
 // the value simply lives in React state (same fallback as your memoryUsers).
 export function useLocalStorage(key, initialValue) {
+
   const [value, setValue] = useState(() => {
+
     try {
+
       const stored = localStorage.getItem(key)
+
       return stored ? JSON.parse(stored) : initialValue
-    } catch 
+
+    } catch
     {
       return initialValue
     }
