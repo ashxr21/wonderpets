@@ -19,6 +19,7 @@ export const ALL_PERMS = {
   'products.priceAdd': 'Add Price',
   
   'products.priceEdit': 'Edit Price',
+  
 
   'products.priceDelete': 'Delete Price',
   
@@ -27,6 +28,7 @@ export const ALL_PERMS = {
   'hr.jobAdd': 'Add Job',
   
   'hr.jobEdit': 'Edit Job',
+  
   'hr.jobDelete': 'Delete Job',
   'hr.deptAdd': 'Add Department',
   'hr.deptEdit': 'Edit Department',
