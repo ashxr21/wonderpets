@@ -1,6 +1,7 @@
 3. TEST CYCLE 3: SUPABASE INTEGRATION & DATA RECOVERY
 Objective: verify authentication and that live database records display in the UI (Integration Testing, Database Sync).
 
+
 Test Case 5: The Invisible Data / RLS Lock
 
 Field       Detail
