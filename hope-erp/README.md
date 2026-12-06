@@ -74,12 +74,18 @@ change or delete rows in your original tables. The `sales` table has no sale-lin
 table in the schema you shared, so the import cannot populate sale line items;
 payments are displayed separately from sale details.
 
+To copy only existing sales and payments without replacing other ERP records,
+run [`supabase/import-existing-sales-payments.sql`](./supabase/import-existing-sales-payments.sql)
+instead. It copies rows from the legacy `public.sales` and `public.payment`
+tables into `erp_records` and skips records already imported.
+
 This is a one-time import, not ongoing synchronization. After importing, Hope ERP
 reads and writes `erp_records`; edits made later in the app do not update the
 original normalized tables. A live two-way connection would need a separate
 mapping and sync design.
 
 The dashboard home counts active customers, products, and sales from the loaded
-ERP records. Its month-to-date revenue card sums non-deleted payments dated in
-the current month. Use **Refresh data** on the dashboard to reload the cloud
-records.
+ERP records. Revenue sums all non-deleted payment records, regardless of payment
+date. Use **Refresh data** on the dashboard after importing records. If the
+revenue card is still zero, the imported `payments` collection has no non-deleted
+payment rows.
