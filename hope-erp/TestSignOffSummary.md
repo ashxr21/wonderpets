@@ -7,4 +7,4 @@ The core framework is structurally stable and approved for release, with the fol
 
 Tester:    Diego, Arhiana A.
 
-Status:    Approved for release, pending BUG-001
+Status:    Approved for release, pending BUG-001 
