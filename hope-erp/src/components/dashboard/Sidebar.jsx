@@ -6,7 +6,6 @@ import {
 
 import { useAuth } from '../../context/AuthContext'
 import { glass, gradBg } from '../ui/styles'
-
 const NAV = [
   { title: null, items: [{ id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard', roles: ['superadmin', 'admin', 'user'] }] },
   {
@@ -23,12 +22,9 @@ const NAV = [
 ]
 
 const MODULE_IDS = ['customers', 'products', 'hr', 'sales', 'reports']
-
 export default function Sidebar({ page, onNavigate }) {
-
   const { currentUser, canModule, logout } = useAuth()
   const [collapsed, setCollapsed] = useState(false)
-
   const visible = (item) => {
     if (!item.roles.includes(currentUser.role)) return false
     if (currentUser.role === 'user' && MODULE_IDS.includes(item.id) && !canModule(item.id)) return false
@@ -36,7 +32,6 @@ export default function Sidebar({ page, onNavigate }) {
   }
 
   return (
-
     <aside
       className={`${glass} sticky top-4 flex h-[calc(100vh-32px)] shrink-0 flex-col rounded-[28px] transition-[width] duration-200
         ${collapsed ? 'w-[76px]' : 'w-64'} max-[600px]:static max-[600px]:h-auto max-[600px]:w-full max-[600px]:flex-row`}

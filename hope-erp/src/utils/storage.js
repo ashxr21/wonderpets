@@ -9,6 +9,16 @@ export function readStore(key, fallback){
    
     } catch {
     
+   
+    try{
+        
+        const s = localStorage.getItem(key)
+        
+        return s ? JSON.parse(s) : fallback
+    
+    } catch {
+        
         return fallback
+    
     }
 }

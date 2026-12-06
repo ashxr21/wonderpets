@@ -6,7 +6,6 @@ export default function IconActionButton({ icon: Icon, label, tone = 'neutral', 
   }
 
   return (
-
     <button
       type="button"
       aria-label={label}

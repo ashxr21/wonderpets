@@ -1,4 +1,5 @@
 export default function Tabs ({ value, onChange, options }) {
+  
   return (
     <div className="inline-flex flex-wrap gap-1 rounded-full border border-white/75 bg-white/45 p-1 print:hidden">
       {options.map((o) => (

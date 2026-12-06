@@ -12,7 +12,6 @@ export default function UpdatePasswordModal({ open, onClose }) {
   const [confirmation, setConfirmation] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-
   const submit = async (event) => {
     event.preventDefault()
     setError('')
