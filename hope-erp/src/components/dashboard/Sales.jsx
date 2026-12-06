@@ -28,6 +28,7 @@ const payments = collections[KEYS.payments]
 
     const computedSales = computeSales(sales, details, prices)
     const totals = Object.fromEntries(computedSales.map((s) => [s.transNo, s.total]))
+    const lineCounts = Object.fromEntries(computedSales.map((s) => [s.transNo, s.lines.length]))
     const paidBySale = Object.fromEntries(payments.filter((p) => !p.isDeleted).reduce((map, p) => {
         map.set(p.transNo, (map.get(p.transNo) ?? 0) + Number(p.amount || 0))
         return map
@@ -51,7 +52,14 @@ const payments = collections[KEYS.payments]
         { name: 'salesDate', label: 'Sales Date', short: 'Date', type: 'date' },
         { name: 'custNo', label: 'Customer', type: 'select', options: customerOptions },
         { name: 'empNo', label: 'Salesperson', type: 'select', options: employeeOptions },
-        { name: 'total', label: 'Total', virtual: true, money: true, render: (r) => (r.isDeleted ? '—' : money(totals[r.transNo])) },
+        {
+            name: 'total', label: 'Total', virtual: true, money: true,
+            render: (r) => r.isDeleted || !lineCounts[r.transNo] ? '—' : money(totals[r.transNo]),
+        },
+        {
+            name: 'paid', label: 'Paid', virtual: true, money: true,
+            render: (r) => r.isDeleted ? '—' : money(paidBySale[r.transNo] ?? 0),
+        },
     ]
 
     const sale = sales.find((s) => s.transNo === detailsFor)

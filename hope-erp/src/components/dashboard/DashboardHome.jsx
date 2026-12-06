@@ -20,19 +20,18 @@ export default function DashboardHome({ onNavigate }) {
   const products = collections[KEYS.products]
   const sales = collections[KEYS.sales]
   const payments = collections[KEYS.payments]
-  const month = new Date().toISOString().slice(0, 7)
-  const monthPayments = payments.filter(
-    (payment) => !payment.isDeleted && payment.payDate?.startsWith(month)
-  )
-  const revenue = monthPayments.reduce((total, payment) => total + Number(payment.amount || 0), 0)
+  const activeSales = sales.filter((record) => !record.isDeleted)
+  const revenue = payments
+    .filter((payment) => !payment.isDeleted)
+    .reduce((total, payment) => total + Number(payment.amount || 0), 0)
   const stats = [
-    { label: 'Customers', value: customers.filter((record) => !record.isDeleted).length, change: 'From Supabase' },
+    { label: 'Total Customers', value: customers.filter((record) => !record.isDeleted).length, change: 'Active records' },
     { label: 'Products', value: products.filter((record) => !record.isDeleted).length, change: 'From Supabase' },
-    { label: 'Sales Records', value: sales.filter((record) => !record.isDeleted).length, change: 'From Supabase' },
+    { label: 'Sales Records', value: activeSales.length, change: 'Active transactions' },
     {
-      label: 'Revenue (MTD)',
+      label: 'Revenue',
       value: money(revenue),
-      change: revenue > 0 ? 'From Supabase payments' : 'No sales this month',
+      change: 'All-time payments',
     },
   ]
 
