@@ -41,6 +41,7 @@ export const DEFAULT_PRODUCTS = [
   { prodCode: 'P-002', description: 'Precision Gear Set', unit: 'box' },
  
   { prodCode: 'P-003', description: 'Heavy-Duty Bearing', unit: 'pcs' },
+
 ].map(rec)
 
 export const DEFAULT_PRICES = [
@@ -52,6 +53,7 @@ export const DEFAULT_PRICES = [
   { prodCode: 'P-002', effDate: '2026-01-01', unitPrice: 40 },
 
   { prodCode: 'P-003', effDate: '2026-01-01', unitPrice: 120 },
+
 
 ].map(rec)
 
