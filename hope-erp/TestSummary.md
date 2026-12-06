@@ -10,4 +10,4 @@ Cycle    Focus                   Test cases      Result
 1        Stabilization and UI    TC-01, TC-02    Passed after fixes
 2        Navigation and tabs     TC-03, TC-04    Passed after fixes
 3        Supabase integration    TC-05           Passed after fix
-Open     Access control for new users    BUG-001    Open
+Open     Access control for new users    BUG-001    Open 
