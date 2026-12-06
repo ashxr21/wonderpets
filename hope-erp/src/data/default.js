@@ -71,15 +71,23 @@ export const DEFAULT_JOBS = [
 ].map(rec)
 
 export const DEFAULT_DEPTS = [
+
   { deptCode: 'D-001', deptName: 'Sales' },
+  
   { deptCode: 'D-002', deptName: 'Human Resources' },
+  
 ].map(rec)
 
 export const DEFAULT_JOB_HISTORY = [
   { empNo: 'E-001', effDate: '2022-03-01', salary: 30000, jobCode: 'J-001', deptCode: 'D-001' },
+  
+  
   { empNo: 'E-001', effDate: '2024-01-01', salary: 38000, jobCode: 'J-002', deptCode: 'D-001' },
+  
   { empNo: 'E-002', effDate: '2021-06-15', salary: 45000, jobCode: 'J-002', deptCode: 'D-001' },
+  
   { empNo: 'E-003', effDate: '2023-02-10', salary: 32000, jobCode: 'J-003', deptCode: 'D-002' },
+
 ].map(rec)
 
 export const DEFAULT_SALES = [
