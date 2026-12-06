@@ -17,17 +17,21 @@ export const KEYS = {
   sales: 'hope_erp_sales_v1',
   
   salesDetail: 'hope_erp_salesdetail_v1',
+  
   payments: 'hope_erp_payments_v1',
+
 }
 
 const rec = (o) => ({ ...o, isDeleted: false, stamp: 'CREATED system 2026-10-01' })
 
 export const DEFAULT_CUSTOMERS = [
+  
   { custNo: 'C-001', custName: 'Acme Corporation', address: '123 Main St, Metro City', payterms: 'Net 30' },
   
   { custNo: 'C-002', custName: 'Globex Industries', address: '456 Oak Ave, Harbor Town', payterms: 'Net 45' },
   
   { custNo: 'C-003', custName: 'Initech Solutions', address: '789 Pine Rd, Lakeside', payterms: 'COD' },
+  
 ].map(rec)
 
 export const DEFAULT_PRODUCTS = [
