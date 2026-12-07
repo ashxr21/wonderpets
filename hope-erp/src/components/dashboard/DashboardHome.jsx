@@ -25,7 +25,9 @@ export default function DashboardHome({ onNavigate }) {
   const monthPayments = payments.filter(
     (payment) => !payment.isDeleted && payment.payDate?.startsWith(month)
   )
+  
   const revenue = monthPayments.reduce((total, payment) => total + Number(payment.amount || 0), 0)
+  
   const stats = [
     { label: 'Customers', value: customers.filter((record) => !record.isDeleted).length, change: 'From Supabase' },
     { label: 'Products', value: products.filter((record) => !record.isDeleted).length, change: 'From Supabase' },
