@@ -2,7 +2,7 @@ export const money = (n) =>
     
     Number(n || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 
-// The price in force on a given dqate = Latest effective date on or before it
+// The price in force on a given dqate =    Latest effective date on or before it
 
 export function priceFor(prices, prodCode, date){
     
@@ -15,7 +15,7 @@ export function priceFor(prices, prodCode, date){
     return hit ? Number(hit.unitPrice) : null
 }
 
-//Active sales, each with its Line items and total
+//Active sales, each with its Line items and total 
 
 export function computeSales(sales, details, prices){
     
