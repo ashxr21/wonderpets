@@ -4,7 +4,7 @@ export function makeStamp(action, user){
 
     user.firstName.toLowerCase() : 'user'    
     
-    user.firstName.toLowerCase() : 'user'
+    user.firstName.toLowerCase() : 'user' 
     
     return '${actiont} ${who} ${new Date().toISOString().slice(0, 10)}'
    
