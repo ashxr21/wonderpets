@@ -28,6 +28,7 @@ Cycle 1 outcome: application loads and renders with correct styling.
 2. TEST CYCLE 2: COMPONENT NAVIGATION & TAB STABILITY
 Objective: verify that moving between screens works without breaking the layout (Navigation Testing, Regression Testing).
 
+
 Test Case 3: The Multi-Tab UI Bug 
 
 Field      Detail
