@@ -23,13 +23,12 @@ export default function Features() {
         {features.map((f) => (
           <div
             key={f.title}
-            className={`${glass} rounded-[22px] px-[22px] py-7 text-left transition-all duration-250 hover:-translate-y-[5px] hover:bg-white/70`}
-          >
-            <div className={`mb-[18px] flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${f.color}`}>
+            className={`${glass} rounded-[22px] px-[22px] py-7 text-left transition-all duration-250 hover:-translate-y-[5px] hover:bg-white/70`} >
+            <div className={`mb-[18px] flex h-[52px] w-[52px] items-center justify-center rounded-2xl ${f.color}`} >
               <f.icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.8} />
             </div>
-            <h3 className="mb-1.5 text-base font-bold">{f.title}</h3>
-            <p className="text-[0.85rem] text-slate-600">{f.text}</p>
+            <h3 className="mb-1.5 text-base font-bold">{f.title} </h3>
+            <p className="text-[0.85rem] text-slate-600">{f.text} </p>
           </div>
         ))}
       </div>
