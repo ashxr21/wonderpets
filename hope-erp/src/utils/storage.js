@@ -12,9 +12,9 @@ export function readStore(key, fallback){
    
     try{
         
-        const s = localStorage.getItem(key)
+        const s = localStorage.getItem(key) 
         
-        return s ? JSON.parse(s) : fallback
+        return s ? JSON.parse(s) : fallback 
     
     } catch {
         
