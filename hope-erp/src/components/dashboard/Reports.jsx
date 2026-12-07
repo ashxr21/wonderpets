@@ -2,9 +2,7 @@ import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { useERPData } from '../../hooks/useERPData'
 import { computeSales, money, priceFor } from '../../utils/pricing'
-import {
-    KEYS,
-    } from '../../data/defaults'
+import { KEYS, } from '../../data/defaults'
     import Button from '../ui/Button'
     import Tabs from '../ui/Tabs'
     import FormField from '../ui/FormField'
@@ -13,13 +11,13 @@ import {
     import { Printer } from 'lucide-react'
 
     const REPORTS = [
-    { id: 'topCustomers', perm: 'reports.topCustomers', label: 'Top Customers', dataPerms: ['sales.view', 'customers.view', 'products.view'] },
-    { id: 'productMaster', perm: 'reports.productMaster', label: 'Product Master', dataPerms: ['products.view'] },
-    { id: 'topProducts', perm: 'reports.topProducts', label: 'Top Products', dataPerms: ['sales.view', 'products.view'] },
-    { id: 'activeEmployees', perm: 'reports.activeEmployees', label: 'Active Employees', dataPerms: ['hr.view'] },
-    { id: 'allEmployees', perm: 'reports.allEmployees', label: 'All Employees', dataPerms: ['hr.view'] },
-    { id: 'empJobHistory', perm: 'reports.empJobHistory', label: 'Employee Job History', dataPerms: ['hr.view'] },
-    { id: 'topSales', perm: 'reports.topSales', label: 'Top Sales', dataPerms: ['sales.view', 'customers.view', 'products.view', 'hr.view'] },
+     { id: 'topCustomers', perm: 'reports.topCustomers', label: 'Top Customers', dataPerms: ['sales.view', 'customers.view', 'products.view'] },
+     { id: 'productMaster', perm: 'reports.productMaster', label: 'Product Master', dataPerms: ['products.view'] },
+     { id: 'topProducts', perm: 'reports.topProducts', label: 'Top Products', dataPerms: ['sales.view', 'products.view'] },
+     { id: 'activeEmployees', perm: 'reports.activeEmployees', label: 'Active Employees', dataPerms: ['hr.view'] },
+     { id: 'allEmployees', perm: 'reports.allEmployees', label: 'All Employees', dataPerms: ['hr.view'] },
+     { id: 'empJobHistory', perm: 'reports.empJobHistory', label: 'Employee Job History', dataPerms: ['hr.view'] },
+     { id: 'topSales', perm: 'reports.topSales', label: 'Top Sales', dataPerms: ['sales.view', 'customers.view', 'products.view', 'hr.view'] },
     ]
 
     const GENDER = { M: 'Male', F: 'Female', O: 'Other' }
