@@ -30,9 +30,7 @@ export default function DashboardLayout() {
   const [page, setPage] = useState('dashboard')
 
   // Quick Actions on the home screen can point at modules this user can't open
-  const denied =
-    (page === 'users' && currentUser.role === 'user') ||
-    (MODULES.includes(page) && !canModule(page))
+  const denied = (page === 'users' && currentUser.role === 'user') || (MODULES.includes(page) && !canModule(page))
 
   const renderPage = () => {
     switch (page) {
