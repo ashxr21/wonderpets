@@ -13,13 +13,11 @@ export default function Hero({ onOpen }) {
   return (
     <section
       className={`${glass} mx-auto mt-[110px] mb-10 flex max-w-[1100px] flex-col items-center gap-10
-        rounded-[38px] border border-white/80 bg-white/20 px-10 pb-10 pt-12 text-center shadow-[0_22px_70px_-22px_rgba(94,116,208,.35)] max-[960px]:px-[22px] max-[960px]:pt-10 max-[960px]:pb-8`}
-    >
+        rounded-[38px] border border-white/80 bg-white/20 px-10 pb-10 pt-12 text-center shadow-[0_22px_70px_-22px_rgba(94,116,208,.35)] max-[960px]:px-[22px] max-[960px]:pt-10 max-[960px]:pb-8`} >
       <div className="w-full">
-        <h1 className="mb-5 text-[clamp(3.1rem,5.5vw,6.6rem)] leading-[0.98] font-extrabold tracking-[-0.065em] text-[#1d2a4d]">
-          Run your entire business
+        <h1 className="mb-5 text-[clamp(3.1rem,5.5vw,6.6rem)] leading-[0.98] font-extrabold tracking-[-0.065em] text-[#1d2a4d]"> Run your entire business
           <span className="mt-2 block">
-            <span className={`${gradBg} bg-clip-text text-transparent`}>with confidence</span>
+            <span className={`${gradBg} bg-clip-text text-transparent`} > with confidence </span>
           </span>
         </h1>
         <p className="mx-auto max-w-[620px] text-[1.08rem] leading-[1.6] text-slate-700">
