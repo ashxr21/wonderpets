@@ -64,6 +64,7 @@ export const ALL_PERMS = {
   'sales.detailAdd': 'Add Sale Detail',
  
   'sales.detailEdit': 'Edit Sale Detail',
+  
   'sales.detailDelete': 'Delete Sale Detail',
   'reports.view': 'View Reports',
   'reports.topCustomers': 'Top Customers',
