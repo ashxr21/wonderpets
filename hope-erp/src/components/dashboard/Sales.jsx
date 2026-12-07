@@ -2,27 +2,25 @@ import { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
 import { useERPCollection, useERPData } from '../../hooks/useERPData'
 import { computeSales, money, priceFor } from '../../utils/pricing'
-import {
-KEYS,
-    } from '../../data/defaults'
-    import RecordManager from '../ui/RecordManager'
-    import Modal from '../ui/Modal'
-    import { DataTable, Td, Badge } from '../ui/DataTable'
-    import IconActionButton from '../ui/IconActionButton'
-    import { CreditCard, Eye, ReceiptText, TrendingUp, Users } from 'lucide-react'
+import { KEYS, } from '../../data/defaults'
+import RecordManager from '../ui/RecordManager'
+import Modal from '../ui/Modal'
+import { DataTable, Td, Badge } from '../ui/DataTable'
+import IconActionButton from '../ui/IconActionButton'
+import { CreditCard, Eye, ReceiptText, TrendingUp, Users } from 'lucide-react'
 
-    export default function Sales() {
-    const { can } = useAuth()
-    const [sales, setSales] = useERPCollection(KEYS.sales)
-    const [details, setDetails] = useERPCollection(KEYS.salesDetail)
-    const [detailsFor, setDetailsFor] = useState(null) // transNo
-    const [paymentsFor, setPaymentsFor] = useState(null) // transNo
-    const { collections } = useERPData()
-    const customers = collections[KEYS.customers]
-    const employees = collections[KEYS.employees]
-    const products = collections[KEYS.products]
-    const prices = collections[KEYS.prices]
-    const payments = collections[KEYS.payments]
+export default function Sales() {
+const { can } = useAuth()
+const [sales, setSales] = useERPCollection(KEYS.sales)
+const [details, setDetails] = useERPCollection(KEYS.salesDetail)
+const [detailsFor, setDetailsFor] = useState(null) // transNo
+const [paymentsFor, setPaymentsFor] = useState(null) // transNo
+const { collections } = useERPData()
+const customers = collections[KEYS.customers]
+const employees = collections[KEYS.employees]
+const products = collections[KEYS.products]
+const prices = collections[KEYS.prices]
+const payments = collections[KEYS.payments]
 
     const customerOptions = customers.filter((c) => !c.isDeleted).map((c) => ({ value: c.custNo, label: `${c.custNo} – ${c.custName}` }))
     const employeeOptions = employees.filter((e) => !e.isDeleted).map((e) => ({ value: e.empNo, label: `${e.empNo} – ${e.firstName} ${e.lastName}` }))
@@ -30,6 +28,7 @@ KEYS,
 
     const computedSales = computeSales(sales, details, prices)
     const totals = Object.fromEntries(computedSales.map((s) => [s.transNo, s.total]))
+    const lineCounts = Object.fromEntries(computedSales.map((s) => [s.transNo, s.lines.length]))
     const paidBySale = Object.fromEntries(payments.filter((p) => !p.isDeleted).reduce((map, p) => {
         map.set(p.transNo, (map.get(p.transNo) ?? 0) + Number(p.amount || 0))
         return map
@@ -53,7 +52,14 @@ KEYS,
         { name: 'salesDate', label: 'Sales Date', short: 'Date', type: 'date' },
         { name: 'custNo', label: 'Customer', type: 'select', options: customerOptions },
         { name: 'empNo', label: 'Salesperson', type: 'select', options: employeeOptions },
-        { name: 'total', label: 'Total', virtual: true, money: true, render: (r) => (r.isDeleted ? '—' : money(totals[r.transNo])) },
+        {
+            name: 'total', label: 'Total', virtual: true, money: true,
+            render: (r) => r.isDeleted || !lineCounts[r.transNo] ? '—' : money(totals[r.transNo]),
+        },
+        {
+            name: 'paid', label: 'Paid', virtual: true, money: true,
+            render: (r) => r.isDeleted ? '—' : money(paidBySale[r.transNo] ?? 0),
+        },
     ]
 
     const sale = sales.find((s) => s.transNo === detailsFor)

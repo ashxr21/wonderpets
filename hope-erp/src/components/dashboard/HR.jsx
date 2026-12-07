@@ -1,9 +1,7 @@
     import { useState } from 'react'
     import { useAuth } from '../../context/AuthContext'
     import { useERPCollection } from '../../hooks/useERPData'
-    import {
-    KEYS,
-    } from '../../data/defaults'
+    import { KEYS, } from '../../data/defaults'
     import RecordManager from '../ui/RecordManager'
     import Modal from '../ui/Modal'
     import Tabs from '../ui/Tabs'
@@ -51,7 +49,6 @@
     const [depts, setDepts] = useERPCollection(KEYS.depts)
     const [history, setHistory] = useERPCollection(KEYS.jobHistory)
     const [histFor, setHistFor] = useState(null) // employee whose job history is open
-
     const jobOptions = jobs.filter((j) => !j.isDeleted).map((j) => ({ value: j.jobCode, label: `${j.jobCode} – ${j.jobDesc}` }))
     const deptOptions = depts.filter((d) => !d.isDeleted).map((d) => ({ value: d.deptCode, label: `${d.deptCode} – ${d.deptName}` }))
     const activeEmployees = employees.filter((e) => !e.isDeleted && (!e.sepDate || e.sepDate > new Date().toISOString().slice(0, 10)))

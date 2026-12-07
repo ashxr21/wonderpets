@@ -10,21 +10,13 @@ import { Eye, EyeOff } from 'lucide-react'
 const linkCls = 'cursor-pointer, font-semibold text-[#4468d8] hover:underline'
 
 function LoginForm({ onClose, onSwitch }) {
-
   const { login, loginWithGoogle } = useAuth()
-
   const [email, setEmail] = useState('')
-
   const [password, setPassword] = useState('')
-
   const [showPw, setShowPw] = useState(false)
-
   const [error, setError] = useState('')
-  
   const [busy, setBusy] = useState(false)
-
   const handleSubmit = async (e) => 
-
     {
 
     e.preventDefault()
@@ -33,27 +25,21 @@ function LoginForm({ onClose, onSwitch }) {
 
     try 
     {
-      
       const res = await login(email.trim(), password)
       if (!res.ok) return setError(res.error)
       onClose()
-
     } 
     
     catch (submitError) 
 
     {
-
       setError(submitError.message)
-
     } 
 
     finally 
 
     {
-
       setBusy(false)
-
     }
   }
 
@@ -64,20 +50,15 @@ function LoginForm({ onClose, onSwitch }) {
     try 
 
     {
-
       const res = await loginWithGoogle()
       if (!res.ok) setError(res.error)
-
     } 
-    
     catch (loginError) {
       setError(loginError.message)
-
     }
   }
 
-  return 
-  (
+  return (
     <>
       <Alert message={error} />
       <form onSubmit={handleSubmit}>
@@ -91,7 +72,7 @@ function LoginForm({ onClose, onSwitch }) {
               placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <button type="button" aria-label={showPw ? 'Hide password' : 'Show password'} onClick={() => setShowPw((s) => !s)}
               className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer border-none bg-transparent text-slate-500 hover:text-indigo-700">
-              {showPw ? <EyeOff aria-hidden="true" className="h-5 w-5" /> : <Eye aria-hidden="true" className="h-5 w-5" />}
+              {showPw ? <Eye aria-hidden="true" className="h-5 w-5" /> : <EyeOff aria-hidden="true" className="h-5 w-5" />}
             </button>
           </div>
         </FormField>
@@ -112,12 +93,8 @@ function LoginForm({ onClose, onSwitch }) {
   )
 }
 
-export default function LoginModal({ open, onClose, onSwitch }) 
-
-{
-  
-  return 
-  (
+export default function LoginModal({ open, onClose, onSwitch }) {
+  return (
     <Modal open={open} onClose={onClose} title="Welcome back" subtitle="Sign in to your Hope, Inc. ERP account">
       <LoginForm onClose={onClose} onSwitch={onSwitch} />
     </Modal>

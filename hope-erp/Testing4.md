@@ -43,6 +43,7 @@ Environment           Chrome, localhost:5173, main
 
 Description: established team profiles work across all pages (Role-Based Access Control behaves correctly for them). When a brand-new account is registered, the Sales tab stays hidden or fails to load data.
 
+
 Steps to reproduce:
 1. Register a new account.
 2. Sign in with it.
@@ -50,5 +51,5 @@ Steps to reproduce:
 
 Expected: the new user sees the Sales tab, or sees a clear "awaiting access" message.[cite: 21]
 Actual: the Sales tab is hidden or loads no data.
-
+   
 Root cause analysis (hypothesis for developers): the new user's unique authentication ID does not yet exist in the employee or jobHistory tables, so the application's permission state blocks access. Also check: in the front-end permission logic, new accounts are created with an empty permission set, so sales.view is false until an administrator assigns it. Both causes may be involved.
