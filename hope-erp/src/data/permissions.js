@@ -30,7 +30,9 @@ export const ALL_PERMS = {
   'hr.jobEdit': 'Edit Job',
   
   'hr.jobDelete': 'Delete Job',
+ 
   'hr.deptAdd': 'Add Department',
+  
   'hr.deptEdit': 'Edit Department',
   'hr.deptDelete': 'Delete Department',
   'hr.empAdd': 'Add Employee',
