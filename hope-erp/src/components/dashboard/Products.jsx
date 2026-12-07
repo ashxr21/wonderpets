@@ -48,8 +48,8 @@ export default function Products() {
       <Modal
         open={!!priceFor} onClose={() => setPriceFor(null)} size="xl"
         title={priceFor ? `Price History – ${priceFor.prodCode}` : ''}
-        subtitle={priceFor ? priceFor.description : ''}
-      >
+        subtitle={priceFor ? priceFor.description : ''} >
+        
         {priceFor && (
           <RecordManager
             singular="Price"
