@@ -18,6 +18,7 @@ export default function Customers() {
   const customersWithSales = new Set(
     sales.filter((sale) => !sale.isDeleted).map((sale) => sale.custNo)
   )
+  
   const kpis = [
     { label: 'Total customers', value: customers.length, icon: Users, tone: 'indigo' },
     { label: 'Active customers', value: activeCustomers.length, icon: UserCheck, tone: 'emerald' },
