@@ -50,11 +50,17 @@ export const ALL_PERMS = {
   'hr.jhEdit': 'Edit Job History',
  
   'hr.jhDelete': 'Delete Job History',
+
   'sales.view': 'View Sales',
+  
   'sales.add': 'Add Sale',
+
   'sales.edit': 'Edit Sale',
+ 
   'sales.delete': 'Delete Sale',
+ 
   'sales.detailView': 'View Sale Details',
+
   'sales.detailAdd': 'Add Sale Detail',
   'sales.detailEdit': 'Edit Sale Detail',
   'sales.detailDelete': 'Delete Sale Detail',
