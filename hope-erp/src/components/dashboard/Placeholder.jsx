@@ -1,6 +1,6 @@
 import { glass } from '../ui/styles'
 
-// Mirrors the stub renderers in the original script (HR, Sales, Reports, Users).
+// Mirrors the stub renderers in the original script (HR, Sales, Reports, Users)
 export default function Placeholder({ title, text }) {
   return (
     <div className={`${glass} mb-[18px] rounded-[22px] p-6`}>
