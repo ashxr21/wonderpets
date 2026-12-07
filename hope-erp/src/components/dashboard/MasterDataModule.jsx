@@ -1,10 +1,8 @@
 import { useERPCollection } from '../../hooks/useERPData'
 import RecordManager from '../ui/RecordManager'
 
-export default function MasterDataModule({
+export default function MasterDataModule({ title, singular, permPrefix, storageKey, fields, keyField, kpis, }) {
   
-  title, singular, permPrefix, storageKey, fields, keyField, kpis,
-}) {
   const [records, setRecords] = useERPCollection(storageKey)
 
   return (
