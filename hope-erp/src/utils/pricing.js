@@ -36,6 +36,6 @@ export function computeSales(sales, details, prices){
                 return { prodCode: line.prodCode, qty, unitPrice, amount: unitPrice * qty }
         })
        
-        return { ...sale, lines, total: lines.reduce((t, l) => t + l.amount, 0) }
+        return { ...sale, lines, total: lines.reduce((t, l) => t + l.amount, 0) } 
     })
 }
